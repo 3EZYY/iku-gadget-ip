@@ -1,14 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL as string | undefined;
+const SUPABASE_PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY as string | undefined;
 
 // ── Early validation ──────────────────────────────────────────
 if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
   const missing = [
-    !SUPABASE_URL && 'VITE_SUPABASE_URL',
-    !SUPABASE_PUBLISHABLE_KEY && 'VITE_SUPABASE_PUBLISHABLE_KEY',
+    !SUPABASE_URL && 'NEXT_PUBLIC_SUPABASE_URL',
+    !SUPABASE_PUBLISHABLE_KEY && 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY',
   ]
     .filter(Boolean)
     .join(', ');
@@ -35,7 +35,8 @@ export const supabase = createClient<Database>(
   SUPABASE_PUBLISHABLE_KEY ?? '',
   {
     auth: {
-      storage: localStorage,
+      // `localStorage` hanya ada di browser — saat SSR/Node biarkan undefined.
+      storage: typeof window !== 'undefined' ? window.localStorage : undefined,
       persistSession: true,
       autoRefreshToken: true,
     },

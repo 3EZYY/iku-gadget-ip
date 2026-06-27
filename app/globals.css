@@ -1,0 +1,734 @@
+/* ─── Google Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Sora:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Light mode ──────────────────────────────────────────── */
+  :root {
+    /* Backgrounds */
+    --background:        0 0% 98%;
+    --foreground:        0 0% 7%;
+    --card:              0 0% 100%;
+    --card-foreground:   0 0% 7%;
+    --popover:           0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+
+    /* Brand — monochrome (black accent) */
+    --primary:           0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary:         0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+
+    /* Muted / Accent */
+    --muted:             0 0% 94%;
+    --muted-foreground:  0 0% 45%;
+    --accent:            0 0% 94%;
+    --accent-foreground: 0 0% 9%;
+
+    /* Semantic */
+    --destructive:       0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border:            0 0% 88%;
+    --input:             0 0% 88%;
+    --ring:              0 0% 9%;
+
+    /* Radius */
+    --radius:            0.75rem;
+
+    /* Custom tokens */
+    --chart-unit:        0 0% 30%;
+    --brand-secondary:   0 0% 30%;
+    --accent-orange:     28 90% 55%;
+    --accent-red:        0 72% 55%;
+
+    /* Sidebar */
+    --sidebar-background:          0 0% 98%;
+    --sidebar-foreground:          0 0% 20%;
+    --sidebar-primary:             0 0% 9%;
+    --sidebar-primary-foreground:  0 0% 98%;
+    --sidebar-accent:              0 0% 94%;
+    --sidebar-accent-foreground:   0 0% 9%;
+    --sidebar-border:              0 0% 88%;
+    --sidebar-ring:                0 0% 9%;
+  }
+
+  /* ── Dark Minimalist ──────────────────────────────────────── */
+  .dark {
+    /* Backgrounds — pure black */
+    --background:        0 0% 4%;
+    --foreground:        0 0% 96%;
+    --card:              0 0% 7%;
+    --card-foreground:   0 0% 96%;
+    --popover:           0 0% 7%;
+    --popover-foreground: 0 0% 96%;
+
+    /* Brand — monochrome (white accent) */
+    --primary:           0 0% 96%;
+    --primary-foreground: 0 0% 4%;
+
+    /* Secondary */
+    --secondary:         0 0% 12%;
+    --secondary-foreground: 0 0% 90%;
+
+    /* Muted */
+    --muted:             0 0% 12%;
+    --muted-foreground:  0 0% 55%;
+
+    /* Accent */
+    --accent:            0 0% 12%;
+    --accent-foreground: 0 0% 90%;
+
+    /* Semantic */
+    --destructive:       0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border:            0 0% 16%;
+    --input:             0 0% 12%;
+    --ring:              0 0% 96%;
+
+    /* Custom tokens */
+    --chart-unit:        0 0% 70%;
+    --brand-secondary:   0 0% 70%;
+    --accent-orange:     28 90% 55%;
+    --accent-red:        0 72% 55%;
+
+    /* Sidebar */
+    --sidebar-background:          0 0% 4%;
+    --sidebar-foreground:          0 0% 90%;
+    --sidebar-primary:             0 0% 96%;
+    --sidebar-primary-foreground:  0 0% 4%;
+    --sidebar-accent:              0 0% 12%;
+    --sidebar-accent-foreground:   0 0% 90%;
+    --sidebar-border:              0 0% 16%;
+    --sidebar-ring:                0 0% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Monospace numbers for financial data */
+  .font-mono,
+  .tabular-nums {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+  }
+}
+
+/* ─── Landing Page Animations ──────────────────────────────── */
+@layer utilities {
+  /* Hero text entrance */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.6s ease-out both;
+  }
+
+  .animate-fade-up-delay-1 {
+    animation: fade-up 0.6s ease-out 0.15s both;
+  }
+
+  .animate-fade-up-delay-2 {
+    animation: fade-up 0.6s ease-out 0.3s both;
+  }
+
+  .animate-fade-up-delay-3 {
+    animation: fade-up 0.6s ease-out 0.45s both;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out both;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.5s ease-out both;
+  }
+
+  /* Progress bar fill animation */
+  @keyframes progress-fill {
+    from { width: 0%; }
+  }
+
+  .animate-progress {
+    animation: progress-fill 0.6s ease-out both;
+  }
+
+  /* Glow effects — monochrome */
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(0 0% 50% / 0.2);
+  }
+
+  .glow-primary-sm {
+    box-shadow: 0 0 12px hsl(0 0% 50% / 0.15);
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: hsl(222 40% 10% / 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(215 30% 20% / 0.8);
+  }
+
+  /* Gradient border — monochrome */
+  .border-gradient {
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+  }
+
+  .border-gradient::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(0 0% 50% / 0.2), hsl(0 0% 50% / 0.1));
+    z-index: -1;
+  }
+
+  /* Noise texture overlay for hero */
+  .noise-overlay {
+    position: relative;
+  }
+
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+/* ─── Landing Page Theme — Classic Minimalist Monochrome ──────
+   Scoped to .landing-theme so dashboards keep their green palette.
+   Pure black/white — no gold, no green, no colored accents.
+   ─────────────────────────────────────────────────────────── */
+
+/* Light mode landing */
+.landing-theme {
+  --lp-bg:           0 0% 98%;          /* #FAFAFA */
+  --lp-bg-card:      0 0% 100%;         /* #FFFFFF */
+  --lp-bg-elevated:  0 0% 96%;          /* #F5F5F5 */
+  --lp-fg:           0 0% 7%;           /* #121212 */
+  --lp-fg-muted:     0 0% 45%;          /* #737373 */
+  --lp-accent:       0 0% 7%;           /* #121212 — buttons/accents = black */
+  --lp-accent-fg:    0 0% 100%;         /* white text on black button */
+  --lp-border:       0 0% 88%;          /* #E0E0E0 */
+}
+
+/* Dark mode landing */
+.dark .landing-theme {
+  --lp-bg:           0 0% 4%;           /* #0A0A0A */
+  --lp-bg-card:      0 0% 7%;           /* #121212 */
+  --lp-bg-elevated:  0 0% 11%;          /* #1C1C1C */
+  --lp-fg:           0 0% 96%;          /* #F5F5F5 */
+  --lp-fg-muted:     0 0% 55%;          /* #8C8C8C */
+  --lp-accent:       0 0% 96%;          /* #F5F5F5 — buttons/accents = white */
+  --lp-accent-fg:    0 0% 4%;           /* dark text on white button */
+  --lp-border:       0 0% 16%;          /* #292929 */
+}
+
+/* ─── Landing utility classes ─────────────────────────────── */
+.landing-theme .lp-bg        { background-color: hsl(var(--lp-bg)); }
+.landing-theme .lp-bg-card   { background-color: hsl(var(--lp-bg-card)); }
+.landing-theme .lp-bg-elev   { background-color: hsl(var(--lp-bg-elevated)); }
+.landing-theme .lp-text      { color: hsl(var(--lp-fg)); }
+.landing-theme .lp-text-muted{ color: hsl(var(--lp-fg-muted)); }
+.landing-theme .lp-border    { border-color: hsl(var(--lp-border)); }
+
+/* Monochrome card hover */
+.landing-theme .mono-card-border {
+  border: 1px solid hsl(var(--lp-border));
+  transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+}
+.landing-theme .mono-card-border:hover {
+  border-color: hsl(var(--lp-fg) / 0.3);
+  box-shadow: 0 4px 20px hsl(var(--lp-fg) / 0.08);
+}
+
+/* Connecting line monochrome */
+.lp-connector {
+  background: linear-gradient(90deg, transparent, hsl(var(--lp-border)), transparent);
+}
+
+
+@media print {
+  /* Hide everything by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show only the printable region */
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    position: absolute;
+    inset: 0;
+    padding: 24px;
+  }
+
+  /* Hide interactive controls inside the print area */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Force light background for readability */
+  .print-area .card,
+  .print-area [class*="card"] {
+    background: #fff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+    color: #1a202c !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Ensure grid layouts render correctly */
+  .print-area .grid {
+    display: grid !important;
+  }
+
+  /* Page setup */
+  @page {
+    size: A4 landscape;
+    margin: 16mm;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   Animasi & utilitas landing baru (di-port dari ikugadget)
+   ═══════════════════════════════════════════════════════ */
+/* ── Iku Gadget Dashboard Animations ── */
+
+@keyframes iku-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes iku-fade-down {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+
+@keyframes iku-float {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-5px); }
+}
+
+@keyframes iku-sparkle {
+  0%,100% { transform: rotate(0deg)   scale(1);   }
+  30%     { transform: rotate(22deg)  scale(1.3); }
+  70%     { transform: rotate(-15deg) scale(1.1); }
+}
+
+@keyframes iku-shimmer {
+  from { transform: translateX(-150%); }
+  to   { transform: translateX(150%);  }
+}
+
+@keyframes iku-pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.4; }
+  100% { transform: scale(1.6); opacity: 0;   }
+}
+
+.iku-fade-up   { animation: iku-fade-up   0.55s cubic-bezier(0.16,1,0.3,1) both; }
+.iku-fade-down { animation: iku-fade-down 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+.iku-float     { animation: iku-float     3.5s  ease-in-out infinite; }
+.iku-sparkle   { animation: iku-sparkle   2.8s  ease-in-out infinite; }
+
+/* Shimmer gloss on stat cards */
+.iku-shimmer-card { position: relative; overflow: hidden; }
+.iku-shimmer-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.09) 50%, transparent 65%);
+  transform: translateX(-150%);
+  animation: iku-shimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Custom Cursor (desktop only) ── */
+@media (pointer: fine) {
+  * { cursor: none !important; }
+
+  .iku-cursor-dot {
+    position: fixed;
+    width: 7px;
+    height: 7px;
+    background: hsl(160, 60%, 45%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    will-change: left, top;
+  }
+
+  .iku-cursor-ring {
+    position: fixed;
+    width: 38px;
+    height: 38px;
+    border: 2px solid hsl(160, 60%, 45%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: width 0.22s ease, height 0.22s ease, background-color 0.22s ease;
+    will-change: left, top;
+  }
+}
+
+/* ── Scroll Reveal ── */
+.sr {
+  opacity: 0;
+  transform: translateY(38px) scale(0.985);
+  filter: blur(4px);
+  will-change: opacity, transform, filter;
+  transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1), filter 0.9s ease;
+}
+.sr-left  { opacity: 0; transform: translateX(-44px) scale(0.985); filter: blur(4px); will-change: opacity, transform, filter; transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1), filter 0.9s ease; }
+.sr-right { opacity: 0; transform: translateX(44px) scale(0.985);  filter: blur(4px); will-change: opacity, transform, filter; transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1), filter 0.9s ease; }
+.sr.visible, .sr-left.visible, .sr-right.visible {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1);
+  filter: blur(0);
+}
+.sr-d1 { transition-delay: 0.1s; }
+.sr-d2 { transition-delay: 0.2s; }
+.sr-d3 { transition-delay: 0.3s; }
+.sr-d4 { transition-delay: 0.4s; }
+.sr-d5 { transition-delay: 0.5s; }
+
+/* ── Slide-in background (section bg yang geser ke atas saat scroll) ── */
+.slide-bg-wrap { position: relative; overflow: hidden; }
+.slide-bg-panel {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  transition: transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  z-index: 0;
+}
+.slide-bg-panel.visible { transform: translateY(0); }
+
+/* ── Scroll progress bar ── */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, hsl(160,60%,45%), hsl(160,80%,65%));
+  z-index: 99997;
+  transition: width 0.1s linear;
+}
+
+/* ── Marquee ── */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 18s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Stat card glow on hover */
+.hover\:shadow-blue-500\/10:hover   { --tw-shadow-color: rgb(59 130 246 / 0.1); }
+.hover\:shadow-orange-500\/10:hover { --tw-shadow-color: rgb(249 115 22 / 0.1); }
+.hover\:shadow-violet-500\/10:hover { --tw-shadow-color: rgb(139 92 246 / 0.1); }
+
+/* Animation delay helpers */
+.delay-50  { animation-delay:  50ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-250 { animation-delay: 250ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-350 { animation-delay: 350ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* ── Intro Splash ── */
+@keyframes intro-float {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  33%     { transform: translateY(-22px) rotate(5deg); }
+  66%     { transform: translateY(12px) rotate(-4deg); }
+}
+
+@keyframes intro-logo {
+  from { opacity:0; transform: scale(0.4) rotate(-12deg); }
+  to   { opacity:1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes intro-up {
+  from { opacity:0; transform: translateY(22px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+@keyframes intro-bar {
+  from { width:0%; }
+  to   { width:100%; }
+}
+
+/* ── Orbit Selector (intro) ── */
+@keyframes orbit-spin    { to { transform: rotate(360deg);  } }
+@keyframes orbit-counter { to { transform: rotate(-360deg); } }
+
+.orbit-zone { animation: orbit-in 0.85s cubic-bezier(0.16,1,0.3,1) both; }
+@keyframes orbit-in { from { opacity:0; transform: scale(0.6); } to { opacity:1; transform: scale(1); } }
+
+.orbit-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  animation: orbit-spin 38s linear infinite;
+  will-change: transform;
+}
+.orbit-planet {
+  position: absolute;
+  top: 50%; left: 50%;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  overflow: visible;
+}
+.orbit-counter { animation: orbit-counter 38s linear infinite; will-change: transform; }
+
+/* Efek kedalaman ruang angkasa: planet membesar/terang saat di depan, mengecil/redup di belakang */
+@keyframes orbit-depth {
+  0%, 100% { transform: scale(0.74); opacity: 0.5;  filter: brightness(0.7); }
+  50%      { transform: scale(1.18); opacity: 1;    filter: brightness(1.12); }
+}
+.orbit-depth { animation: orbit-depth 38s linear infinite; will-change: transform, opacity, filter; }
+.orbit-face  { transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease; }
+
+/* Hover di area orbit → berhenti berputar biar gampang diklik */
+.orbit-zone:hover .orbit-ring,
+.orbit-zone:hover .orbit-counter,
+.orbit-zone:hover .orbit-depth { animation-play-state: paused; }
+.orbit-planet:hover .orbit-face { transform: scale(1.1); }
+
+/* ── Space background ── */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.12; }
+  50%      { opacity: 0.95; }
+}
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes shoot {
+  0%   { transform: translate(0,0) rotate(22deg);        opacity: 0; }
+  6%   { opacity: 1; }
+  24%  { transform: translate(420px,180px) rotate(22deg); opacity: 0; }
+  100% { opacity: 0; }
+}
+.shooting-star {
+  position: absolute;
+  width: 100px; height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.95), transparent);
+  border-radius: 2px;
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.8));
+  opacity: 0;
+  animation: shoot 8s ease-in infinite;
+  pointer-events: none;
+}
+@keyframes nebula-drift {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50%      { transform: translate(34px,-22px) scale(1.14); }
+}
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  pointer-events: none;
+  animation: nebula-drift 16s ease-in-out infinite;
+}
+
+/* ── Product Modal ── */
+@keyframes modal-slide-up {
+  from { transform: translateY(60px); opacity:0; }
+  to   { transform: translateY(0);    opacity:1; }
+}
+.modal-slide-up { animation: modal-slide-up 0.4s cubic-bezier(0.16,1,0.3,1); }
+
+/* ── Cart drawer slide-in ── */
+@keyframes cart-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.cart-slide { animation: cart-in 0.38s cubic-bezier(0.16,1,0.3,1); }
+
+/* ── Hero Slide ── */
+@keyframes hero-ken-burns {
+  0%   { transform: scale(1)   translateX(0); }
+  100% { transform: scale(1.04) translateX(-1%); }
+}
+.hero-bg-active {
+  animation: hero-ken-burns 6s ease-in-out infinite alternate;
+}
+
+/* ── Magnetic cursor expand on product cards ── */
+@media (pointer: fine) {
+  .product-card:hover ~ .iku-cursor-ring,
+  .product-card:hover .iku-cursor-ring {
+    width: 72px !important;
+    height: 72px !important;
+  }
+}
+
+/* ── Glassmorphism filter ── */
+.filter-glass {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.dark .filter-glass {
+  background: rgba(15,23,42,0.6);
+}
+
+/* ── Product card shimmer on hover ── */
+@keyframes card-shimmer {
+  from { transform: translateX(-200%) skewX(-15deg); }
+  to   { transform: translateX(200%)  skewX(-15deg); }
+}
+.product-card { position: relative; overflow: hidden; }
+.product-card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
+  transform: translateX(-200%) skewX(-15deg);
+  pointer-events: none;
+}
+.product-card:hover::after {
+  animation: card-shimmer 0.6s ease forwards;
+}
+
+/* ════════════════════════════════════════════════════════
+   ELEGANCE PACK — animasi mandiri biar UI/UX makin mewah
+   ════════════════════════════════════════════════════════ */
+html { scroll-behavior: smooth; }
+
+/* Aurora gradient bergerak (background section) */
+@keyframes aurora-move {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.aurora {
+  background: linear-gradient(120deg,#10b981,#3b82f6,#8b5cf6,#10b981);
+  background-size: 300% 300%;
+  animation: aurora-move 16s ease infinite;
+}
+.aurora-strong {
+  background: linear-gradient(120deg,#0ea371,#2563eb,#7c3aed,#0ea371);
+  background-size: 280% 280%;
+  animation: aurora-move 12s ease infinite;
+}
+
+/* Teks gradient beranimasi */
+@keyframes gradient-text {
+  0%,100% { background-position: 0% 50%; }
+  50%     { background-position: 100% 50%; }
+}
+.text-aurora {
+  background: linear-gradient(90deg,#10b981,#3b82f6,#8b5cf6,#10b981);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: gradient-text 6s linear infinite;
+}
+
+/* Float lembut untuk produk sorotan */
+@keyframes iku-float-soft {
+  0%,100% { transform: translateY(0)    rotate(-1deg); }
+  50%     { transform: translateY(-16px) rotate(1.2deg); }
+}
+.iku-float-soft { animation: iku-float-soft 5.5s ease-in-out infinite; }
+
+/* Tilt 3D (transform & transition di-set via JS biar tidak bentrok dengan reveal .sr) */
+[data-tilt] {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+/* Cahaya halus mengikuti kursor */
+[data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(220px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.16), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 30;
+}
+[data-tilt]:hover::after { opacity: 1; }
+
+/* Glow pulse halus */
+@keyframes glow-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.35); }
+  50%     { box-shadow: 0 0 0 12px rgba(34,197,94,0); }
+}
+.glow-pulse { animation: glow-pulse 2.4s ease-out infinite; }
+
+/* Shine sweep untuk banner */
+@keyframes shine-sweep {
+  0%   { transform: translateX(-120%) skewX(-20deg); }
+  60%,100% { transform: translateX(220%) skewX(-20deg); }
+}
+.shine-host { position: relative; overflow: hidden; }
+.shine-host::before {
+  content:"";
+  position:absolute; top:0; left:0; height:100%; width:55%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  animation: shine-sweep 5s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .aurora-strong, .text-aurora, .iku-float-soft, .glow-pulse, .shine-host::before { animation: none !important; }
+}

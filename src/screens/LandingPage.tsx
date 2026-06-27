@@ -26,9 +26,9 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-import logo from "@/assets/logo.png";
-import logoLight from "@/assets/logo1.png";
-import logoDark from "@/assets/logo2.png";
+const logo = "/logo.png";
+const logoLight = "/logo1.png";
+const logoDark = "/logo2.png";
 import LandingDarkModeToggle from "@/components/landing/DarkModeToggle";
 import { supabase } from "@/integrations/supabase/client";
 import { useScrollReveal } from "@/hooks/useScrollReveal";

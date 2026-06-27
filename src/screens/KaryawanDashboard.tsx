@@ -8,9 +8,9 @@ import { useSellerVisitLogger } from "@/hooks/useSellerVisitLogger";
 import { signOut } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { LogOut, ShoppingCart, Store, BarChart3, Sparkles, Smartphone } from "lucide-react";
-import logo from "@/assets/logo.png";
-import logoLight from "@/assets/logo1.png";
-import logoDark from "@/assets/logo2.png";
+const logo = "/logo.png";
+const logoLight = "/logo1.png";
+const logoDark = "/logo2.png";
 
 // ── Migrated components from Project A ───────────────────────
 import DashboardStats from "@/components/karyawan/Dashboard";

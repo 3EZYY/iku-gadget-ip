@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { Smartphone, AlertTriangle } from "lucide-react";
 
 // Detect missing/invalid env at render time so the user sees it immediately
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY as string | undefined;
 const ENV_INVALID = !SUPABASE_KEY || SUPABASE_KEY.length < 100;
 
 export default function Login() {

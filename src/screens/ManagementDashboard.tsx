@@ -29,9 +29,9 @@ import {
   LogOut, TrendingUp, ShoppingBag, DollarSign,
   Wallet, Crown, Shield, Users, Settings, Package, BarChart3, MessageSquare, Sparkles,
 } from "lucide-react";
-import logo from "@/assets/logo.png";
-import logoLight from "@/assets/logo1.png";
-import logoDark from "@/assets/logo2.png";
+const logo = "/logo.png";
+const logoLight = "/logo1.png";
+const logoDark = "/logo2.png";
 
 // ─── Types ────────────────────────────────────────────────────
 interface JournalEntry {
