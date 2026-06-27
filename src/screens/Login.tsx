@@ -85,8 +85,8 @@ export default function Login() {
             <div className="mb-4 flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2.5 text-sm text-destructive">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
-                <strong>Konfigurasi tidak valid.</strong> <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> di
-                file <code>.env</code> kosong atau terpotong. Salin ulang anon key dari Supabase
+                <strong>Konfigurasi tidak valid.</strong> <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> di
+                file <code>.env.local</code> kosong atau terpotong. Salin ulang anon key dari Supabase
                 Dashboard lalu restart dev server.
               </span>
             </div>

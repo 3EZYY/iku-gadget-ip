@@ -25,6 +25,7 @@ const logo = "/logo.png";
 // 3D dirender hanya di client (hindari akses window/document saat SSR)
 const Device3D = dynamic(() => import("@/components/Device3D"), { ssr: false });
 const SpaceBg3D = dynamic(() => import("@/components/SpaceBg3D"), { ssr: false });
+const CursorEffect = dynamic(() => import("@/components/CursorEffect"), { ssr: false });
 
 const HERO_DEVICES = ["/products/1.png", "/products/7.jpg", "/products/11.jpg", "/products/15.png"];
 const FEATURED_IDS = [1, 3, 7, 11, 15, 16, 17, 18];
@@ -107,6 +108,7 @@ export default function Landing() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [deviceIdx, setDeviceIdx] = useState(0);
+  const [deviceVisible, setDeviceVisible] = useState(true);
   const rotateRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useScrollReveal();
@@ -119,10 +121,14 @@ export default function Landing() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Auto-ganti device hero tiap 4 detik
+  // Auto-ganti device hero dengan crossfade
   useEffect(() => {
     rotateRef.current = setInterval(() => {
-      setDeviceIdx((i) => (i + 1) % HERO_DEVICES.length);
+      setDeviceVisible(false);
+      setTimeout(() => {
+        setDeviceIdx((i) => (i + 1) % HERO_DEVICES.length);
+        setDeviceVisible(true);
+      }, 400);
     }, 4000);
     return () => {
       if (rotateRef.current) clearInterval(rotateRef.current);
@@ -130,7 +136,8 @@ export default function Landing() {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
+    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground" style={{ isolation: "isolate" }}>
+      <CursorEffect />
       <div id="scroll-progress" />
 
       {/* ───────── Navbar ───────── */}
@@ -237,11 +244,16 @@ export default function Landing() {
           {/* Right 3D device */}
           <div className="relative mx-auto h-[22rem] w-full max-w-md sm:h-[28rem]">
             <div className="absolute inset-0 -z-10 m-auto h-64 w-64 rounded-full bg-primary/20 blur-[90px] glow-pulse" />
-            {mounted ? (
-              <Device3D src={HERO_DEVICES[deviceIdx]} className="h-full w-full" />
-            ) : (
-              <img src={HERO_DEVICES[0]} alt="Gadget" className="h-full w-full object-contain" />
-            )}
+            <div
+              className="h-full w-full transition-opacity duration-500 ease-in-out"
+              style={{ opacity: deviceVisible ? 1 : 0 }}
+            >
+              {mounted ? (
+                <Device3D src={HERO_DEVICES[deviceIdx]} className="h-full w-full" />
+              ) : (
+                <img src={HERO_DEVICES[0]} alt="Gadget" className="h-full w-full object-contain" />
+              )}
+            </div>
             {/* Floating badges */}
             <div className="absolute left-2 top-6 hidden animate-[iku-float_3.5s_ease-in-out_infinite] rounded-2xl border border-border bg-card/90 px-4 py-2.5 shadow-xl backdrop-blur sm:block">
               <div className="flex items-center gap-2">
