@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -49,7 +49,10 @@ export default function JournalForm({ onSuccess, editData, open, onOpenChange }:
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [txType, setTxType] = useState<"jual" | "beli">("jual");
   const { data: products = [] } = useProducts();
-  const availableProducts = products.filter((p) => p.stok > 0);
+  const availableProducts = useMemo(
+    () => products.filter((p) => p.stok > 0),
+    [products]
+  );
   const [form, setForm] = useState({
     tanggal: editData?.tanggal || new Date().toISOString().split("T")[0],
     nama_seller: editData?.nama_seller || "",
@@ -217,7 +220,9 @@ export default function JournalForm({ onSuccess, editData, open, onOpenChange }:
                 <SelectTrigger><SelectValue placeholder="Pilih produk dari stok" /></SelectTrigger>
                 <SelectContent>
                   {availableProducts.length === 0 ? (
-                    <SelectItem value="__empty" disabled>Tidak ada stok tersedia</SelectItem>
+                    <div className="py-2 px-2 text-sm text-muted-foreground text-center">
+                      Tidak ada stok tersedia
+                    </div>
                   ) : (
                     availableProducts.map((p) => (
                       <SelectItem key={p.id} value={p.nama}>

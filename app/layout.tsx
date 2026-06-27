@@ -24,8 +24,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id">
-      <body>
+    <html lang="id" className="w-full max-w-full overflow-x-hidden">
+      <body className="w-full max-w-full overflow-x-hidden">
         <Providers>{children}</Providers>
       </body>
     </html>

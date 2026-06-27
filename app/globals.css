@@ -9,104 +9,104 @@
   /* ── Light mode ──────────────────────────────────────────── */
   :root {
     /* Backgrounds */
-    --background:        0 0% 98%;
-    --foreground:        0 0% 7%;
+    --background:        0 0% 96%;
+    --foreground:        220 20% 20%;
     --card:              0 0% 100%;
-    --card-foreground:   0 0% 7%;
+    --card-foreground:   220 20% 20%;
     --popover:           0 0% 100%;
-    --popover-foreground: 0 0% 7%;
+    --popover-foreground: 220 20% 20%;
 
-    /* Brand — monochrome (black accent) */
-    --primary:           0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary:         0 0% 96%;
-    --secondary-foreground: 0 0% 9%;
+    /* Brand — teal/green accent */
+    --primary:           160 60% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary:         160 20% 94%;
+    --secondary-foreground: 160 60% 30%;
 
     /* Muted / Accent */
-    --muted:             0 0% 94%;
-    --muted-foreground:  0 0% 45%;
-    --accent:            0 0% 94%;
-    --accent-foreground: 0 0% 9%;
+    --muted:             220 10% 94%;
+    --muted-foreground:  220 10% 50%;
+    --accent:            160 30% 90%;
+    --accent-foreground: 160 60% 30%;
 
     /* Semantic */
     --destructive:       0 72% 55%;
     --destructive-foreground: 0 0% 100%;
 
     /* Borders & Inputs */
-    --border:            0 0% 88%;
-    --input:             0 0% 88%;
-    --ring:              0 0% 9%;
+    --border:            220 10% 90%;
+    --input:             220 10% 90%;
+    --ring:              160 60% 45%;
 
     /* Radius */
     --radius:            0.75rem;
 
     /* Custom tokens */
-    --chart-unit:        0 0% 30%;
-    --brand-secondary:   0 0% 30%;
+    --chart-unit:        160 40% 35%;
+    --brand-secondary:   160 40% 35%;
     --accent-orange:     28 90% 55%;
     --accent-red:        0 72% 55%;
 
     /* Sidebar */
     --sidebar-background:          0 0% 98%;
-    --sidebar-foreground:          0 0% 20%;
-    --sidebar-primary:             0 0% 9%;
-    --sidebar-primary-foreground:  0 0% 98%;
-    --sidebar-accent:              0 0% 94%;
-    --sidebar-accent-foreground:   0 0% 9%;
-    --sidebar-border:              0 0% 88%;
-    --sidebar-ring:                0 0% 9%;
+    --sidebar-foreground:          240 5.3% 26.1%;
+    --sidebar-primary:             160 60% 45%;
+    --sidebar-primary-foreground:  0 0% 100%;
+    --sidebar-accent:              160 30% 94%;
+    --sidebar-accent-foreground:   160 60% 30%;
+    --sidebar-border:              220 13% 91%;
+    --sidebar-ring:                160 60% 45%;
   }
 
-  /* ── Dark Minimalist ──────────────────────────────────────── */
+  /* ── Dark mode ────────────────────────────────────────────── */
   .dark {
-    /* Backgrounds — pure black */
-    --background:        0 0% 4%;
-    --foreground:        0 0% 96%;
-    --card:              0 0% 7%;
-    --card-foreground:   0 0% 96%;
-    --popover:           0 0% 7%;
-    --popover-foreground: 0 0% 96%;
+    /* Backgrounds */
+    --background:        220 20% 10%;
+    --foreground:        0 0% 95%;
+    --card:              220 20% 13%;
+    --card-foreground:   0 0% 95%;
+    --popover:           220 20% 13%;
+    --popover-foreground: 0 0% 95%;
 
-    /* Brand — monochrome (white accent) */
-    --primary:           0 0% 96%;
-    --primary-foreground: 0 0% 4%;
+    /* Brand — teal/green accent (same in dark) */
+    --primary:           160 60% 45%;
+    --primary-foreground: 0 0% 100%;
 
     /* Secondary */
-    --secondary:         0 0% 12%;
+    --secondary:         220 15% 18%;
     --secondary-foreground: 0 0% 90%;
 
     /* Muted */
-    --muted:             0 0% 12%;
-    --muted-foreground:  0 0% 55%;
+    --muted:             220 15% 18%;
+    --muted-foreground:  220 10% 55%;
 
     /* Accent */
-    --accent:            0 0% 12%;
+    --accent:            220 15% 18%;
     --accent-foreground: 0 0% 90%;
 
     /* Semantic */
-    --destructive:       0 72% 55%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive:       0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
 
     /* Borders & Inputs */
-    --border:            0 0% 16%;
-    --input:             0 0% 12%;
-    --ring:              0 0% 96%;
+    --border:            220 15% 20%;
+    --input:             220 15% 20%;
+    --ring:              160 60% 45%;
 
     /* Custom tokens */
-    --chart-unit:        0 0% 70%;
-    --brand-secondary:   0 0% 70%;
+    --chart-unit:        160 50% 55%;
+    --brand-secondary:   160 50% 55%;
     --accent-orange:     28 90% 55%;
     --accent-red:        0 72% 55%;
 
     /* Sidebar */
-    --sidebar-background:          0 0% 4%;
+    --sidebar-background:          220 20% 10%;
     --sidebar-foreground:          0 0% 90%;
-    --sidebar-primary:             0 0% 96%;
-    --sidebar-primary-foreground:  0 0% 4%;
-    --sidebar-accent:              0 0% 12%;
+    --sidebar-primary:             160 60% 45%;
+    --sidebar-primary-foreground:  0 0% 100%;
+    --sidebar-accent:              220 15% 18%;
     --sidebar-accent-foreground:   0 0% 90%;
-    --sidebar-border:              0 0% 16%;
-    --sidebar-ring:                0 0% 96%;
+    --sidebar-border:              220 15% 20%;
+    --sidebar-ring:                160 60% 45%;
   }
 }
 
@@ -423,22 +423,24 @@
 /* ── Scroll Reveal ── */
 .sr {
   opacity: 0;
-  transform: translateY(28px);
-  will-change: opacity, transform;
-  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+  transform: translateY(38px) scale(0.985);
+  filter: blur(4px);
+  will-change: opacity, transform, filter;
+  transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1), filter 0.9s ease;
 }
-.sr-left  { opacity: 0; transform: translateX(-36px); will-change: opacity, transform; transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
-.sr-right { opacity: 0; transform: translateX(36px);  will-change: opacity, transform; transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+.sr-left  { opacity: 0; transform: translateX(-44px) scale(0.985); filter: blur(4px); will-change: opacity, transform, filter; transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1), filter 0.9s ease; }
+.sr-right { opacity: 0; transform: translateX(44px) scale(0.985);  filter: blur(4px); will-change: opacity, transform, filter; transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1), filter 0.9s ease; }
 .sr.visible, .sr-left.visible, .sr-right.visible {
   opacity: 1;
-  transform: translateY(0) translateX(0);
+  transform: translateY(0) translateX(0) scale(1);
+  filter: blur(0);
   will-change: auto;
 }
-.sr-d1 { transition-delay: 0.05s; }
-.sr-d2 { transition-delay: 0.12s; }
-.sr-d3 { transition-delay: 0.19s; }
-.sr-d4 { transition-delay: 0.26s; }
-.sr-d5 { transition-delay: 0.33s; }
+.sr-d1 { transition-delay: 0.1s; }
+.sr-d2 { transition-delay: 0.2s; }
+.sr-d3 { transition-delay: 0.3s; }
+.sr-d4 { transition-delay: 0.4s; }
+.sr-d5 { transition-delay: 0.5s; }
 
 /* ── Slide-in background (section bg yang geser ke atas saat scroll) ── */
 .slide-bg-wrap { position: relative; overflow: hidden; }

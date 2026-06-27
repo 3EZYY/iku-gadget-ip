@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -69,9 +69,13 @@ export default function JournalFilters({ data, onFiltered }: JournalFiltersProps
       result = result.filter((r) => r.tanggal <= to);
     }
 
-    onFiltered(result);
     return result;
-  }, [data, search, jenisUnit, dateFrom, dateTo, onFiltered]);
+  }, [data, search, jenisUnit, dateFrom, dateTo]);
+
+  // Notify parent AFTER render (not during) to avoid setState-during-render loop
+  useEffect(() => {
+    onFiltered(filtered);
+  }, [filtered, onFiltered]);
 
   const clearFilters = () => {
     setSearch("");

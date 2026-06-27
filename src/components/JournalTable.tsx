@@ -79,14 +79,14 @@ export default function JournalTable({ data, onRefresh, onEdit, isAdmin }: Journ
             const profit = entry.harga_jual - entry.harga_beli - entry.biaya_operasional;
             return (
               <TableRow key={entry.id}>
-                <TableCell className="whitespace-nowrap">{new Date(entry.tanggal).toLocaleDateString("id-ID")}</TableCell>
-                <TableCell>{entry.nama_seller}</TableCell>
-                <TableCell><Badge variant={unitBadgeColor(entry.jenis_unit)}>{entry.jenis_unit}</Badge></TableCell>
-                <TableCell>{entry.nama_unit}</TableCell>
-                <TableCell className="text-right">{formatRp(entry.harga_jual)}</TableCell>
-                <TableCell className="text-right">{formatRp(entry.harga_beli)}</TableCell>
-                <TableCell className="text-right">{formatRp(entry.biaya_operasional)}</TableCell>
-                <TableCell className="max-w-[150px] truncate">{entry.keterangan_biaya || "-"}</TableCell>
+                <TableCell className="whitespace-nowrap">{new Date(String(entry.tanggal)).toLocaleDateString("id-ID")}</TableCell>
+                <TableCell>{String(entry.nama_seller ?? "")}</TableCell>
+                <TableCell><Badge variant={unitBadgeColor(String(entry.jenis_unit ?? ""))}>{String(entry.jenis_unit ?? "")}</Badge></TableCell>
+                <TableCell>{String(entry.nama_unit ?? "")}</TableCell>
+                <TableCell className="text-right">{formatRp(Number(entry.harga_jual) || 0)}</TableCell>
+                <TableCell className="text-right">{formatRp(Number(entry.harga_beli) || 0)}</TableCell>
+                <TableCell className="text-right">{formatRp(Number(entry.biaya_operasional) || 0)}</TableCell>
+                <TableCell className="max-w-[150px] truncate">{entry.keterangan_biaya != null ? String(entry.keterangan_biaya) : "-"}</TableCell>
                 <TableCell className={`text-right font-semibold ${profit >= 0 ? "text-primary" : "text-destructive"}`}>
                   {formatRp(profit)}
                 </TableCell>

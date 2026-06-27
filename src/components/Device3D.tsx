@@ -1,3 +1,4 @@
+"use client";
 import { Suspense, useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { PresentationControls, Float, ContactShadows, RoundedBox, useTexture } from "@react-three/drei";
